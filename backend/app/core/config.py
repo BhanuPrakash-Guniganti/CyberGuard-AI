@@ -1,8 +1,10 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List, Optional
 import os
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="allow")
+
     PROJECT_NAME: str = "CyberGuard AI"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api"
@@ -36,9 +38,5 @@ class Settings(BaseSettings):
     RISK_THRESHOLD_LOW: int = 30
     RISK_THRESHOLD_MEDIUM: int = 60
     RISK_THRESHOLD_HIGH: int = 80
-    
-    class Config:
-        env_file = ".env"
-        extra = "allow"
 
 settings = Settings()

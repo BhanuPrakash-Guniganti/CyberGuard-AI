@@ -71,7 +71,7 @@ async def list_security_events(
 @router.post("", response_model=SecurityEventResponse)
 async def ingest_security_event(event_in: SecurityEventCreate, db = Depends(get_db)):
     coll = db.get_collection("security_events")
-    event_dict = event_in.dict()
+    event_dict = event_in.model_dump()
     
     # Run ML prediction on the fly
     ml_res = ml_service.predict_event(event_dict)

@@ -22,18 +22,26 @@ def calculate_incident_risk_score(
 
     # 1. Severity weight
     severity_weights = {"Critical": 30, "High": 22, "Medium": 14, "Low": 6, "Info": 2}
-    max_sev_score = max([severity_weights.get(e.get("severity", "Low"), 6) for e in events] or [10])
+    event_sevs = [e.get("severity") for e in events if e.get("severity")]
+    if event_sevs:
+        max_sev_score = max([severity_weights.get(s, 14) for s in event_sevs])
+    elif attack_stages_count >= 3:
+        max_sev_score = 25
+    elif attack_stages_count >= 1:
+        max_sev_score = 18
+    else:
+        max_sev_score = 10
     
     # 2. ML confidence & anomaly scores
     conf_sum = sum(a.get("confidence", 0.7) for a in alerts)
-    avg_conf = (conf_sum / len(alerts)) if alerts else 0.65
+    avg_conf = (conf_sum / len(alerts)) if alerts else 0.75
     ml_factor = int(avg_conf * 25)
 
     # 3. Multi-stage progression factor (e.g. Auth -> Priv -> Exfil)
     stage_factor = min(25, attack_stages_count * 8)
 
     # 4. Scope / Asset Criticality
-    critical_assets = ["server-02", "dc-primary", "prod-db-01", "vault-prod", "ad-controller"]
+    critical_assets = ["server-02", "dc-primary", "prod-db-01", "vault-prod", "ad-controller", "server-db01"]
     has_critical_asset = any(a.lower() in [ca.lower() for ca in critical_assets] for a in affected_assets)
     asset_scope = min(20, len(affected_assets) * 5 + (10 if has_critical_asset else 0))
 

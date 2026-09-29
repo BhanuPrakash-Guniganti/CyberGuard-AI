@@ -67,13 +67,12 @@ class MLPredictionService:
         confidence = float(rf_proba[max_idx])
 
         # 2. Isolation Forest anomaly scoring
-        # score_samples returns negative anomaly score (lower means more anomalous)
-        raw_score = self.iso_forest.score_samples(features_scaled)[0]
-        # Normalize into 0.0 (very normal) to 1.0 (highly anomalous)
-        # Typically raw_score is between -0.8 and 0.0
-        normalized_anomaly_score = float(np.clip(1.0 - (raw_score + 0.7) / 0.7, 0.05, 0.99))
+        # decision_function: positive indicates inliers/normal, negative indicates outliers/anomalies
+        decision = float(self.iso_forest.decision_function(features_scaled)[0])
+        # Map decision into normalized anomaly score (0.05 normal to 0.99 highly anomalous)
+        normalized_anomaly_score = float(np.clip(0.5 - (decision * 1.5), 0.05, 0.99))
         
-        is_anomaly = bool(self.iso_forest.predict(features_scaled)[0] == -1 or normalized_anomaly_score > 0.65)
+        is_anomaly = bool(decision < 0 or normalized_anomaly_score >= 0.60 or rf_pred != "Normal")
         is_suspicious = bool(rf_pred != "Normal" or is_anomaly or confidence < 0.6)
 
         return {

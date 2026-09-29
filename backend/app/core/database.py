@@ -106,6 +106,58 @@ class LocalCollection:
         docs = await self.find(query)
         return len(docs)
 
+def _clean_doc(doc: Any) -> Any:
+    if isinstance(doc, dict):
+        cleaned = {}
+        for k, v in doc.items():
+            if k == "_id":
+                cleaned[k] = str(v)
+            else:
+                cleaned[k] = _clean_doc(v)
+        return cleaned
+    elif isinstance(doc, list):
+        return [_clean_doc(item) for item in doc]
+    elif hasattr(doc, "__str__") and type(doc).__name__ == "ObjectId":
+        return str(doc)
+    return doc
+
+class MongoCollectionWrapper:
+    def __init__(self, raw_collection):
+        self.raw = raw_collection
+
+    async def find_one(self, query: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        doc = await self.raw.find_one(query)
+        return _clean_doc(doc) if doc else None
+
+    async def find(self, query: Optional[Dict[str, Any]] = None, sort: Optional[List] = None, limit: Optional[int] = None) -> List[Dict[str, Any]]:
+        cursor = self.raw.find(query or {})
+        if sort:
+            cursor = cursor.sort(sort)
+        if limit:
+            cursor = cursor.limit(limit)
+        docs = await cursor.to_list(length=1000)
+        return [_clean_doc(d) for d in docs]
+
+    async def insert_one(self, doc: Dict[str, Any]):
+        res = await self.raw.insert_one(doc)
+        doc_copy = dict(doc)
+        doc_copy["_id"] = str(res.inserted_id)
+        return _clean_doc(doc_copy)
+
+    async def insert_many(self, docs: List[Dict[str, Any]]):
+        if docs:
+            await self.raw.insert_many(docs)
+
+    async def update_one(self, query: Dict[str, Any], update: Dict[str, Any]):
+        res = await self.raw.update_one(query, update)
+        return res.modified_count > 0 or res.matched_count > 0
+
+    async def delete_many(self, query: Dict[str, Any]):
+        await self.raw.delete_many(query)
+
+    async def count_documents(self, query: Optional[Dict[str, Any]] = None) -> int:
+        return await self.raw.count_documents(query or {})
+
 class DatabaseManager:
     def __init__(self):
         self._storage: Dict[str, List[Dict[str, Any]]] = {}
@@ -134,24 +186,29 @@ class DatabaseManager:
 
     async def connect(self):
         try:
+            # Check if MongoDB is reachable
             import motor.motor_asyncio
             self.client = motor.motor_asyncio.AsyncIOMotorClient(
                 settings.MONGODB_URI,
-                serverSelectionTimeoutMS=1500
+                serverSelectionTimeoutMS=800
             )
-            # Ping
             await self.client.admin.command('ping')
             self.db = self.client[settings.DB_NAME]
             self.is_connected_to_mongo = True
             logger.info(f"Connected successfully to MongoDB at {settings.MONGODB_URI}")
         except Exception as e:
             self.is_connected_to_mongo = False
+            self.client = None
+            self.db = None
+            self._load_local()
             logger.info(f"MongoDB not available ({e}). Using local persistent document storage.")
 
     def get_collection(self, name: str):
         if self.is_connected_to_mongo and self.db is not None:
-            # Wrap motor collection to maintain consistent interface
-            return self.db[name]
+            try:
+                return MongoCollectionWrapper(self.db[name])
+            except Exception:
+                pass
         return LocalCollection(name, self)
 
 db_manager = DatabaseManager()

@@ -17,4 +17,4 @@ class UserResponse(BaseModel):
     role: str
     department: str = "SOC Operations"
 
-Token.update_forward_refs()
+Token.model_rebuild()
