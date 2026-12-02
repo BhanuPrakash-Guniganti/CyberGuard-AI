@@ -1,0 +1,169 @@
+{
+  "model_version": "v2.0.0",
+  "phase": "Phase 4.1 (Validation-Only Threshold Selection Correction)",
+  "evaluated_at_utc": "2026-12-01T18:04:12.158240+00:00",
+  "rf_and_iso_strictly_independent": true,
+  "held_out_test_summary": {
+    "split": "held_out_test (seed=42, 20% sessions)",
+    "evaluation_status": "PREVIOUSLY_INSPECTED_IN_PHASE_4_RE_EVALUATED_AT_FROZEN_THRESHOLD",
+    "frozen_threshold_used": 0.5,
+    "total_events": 3570,
+    "total_sessions": 532,
+    "verdict_distribution": {
+      "CONFIRMED_THREAT_CONSENSUS": 1240,
+      "BEHAVIORAL_ANOMALY_REVIEW": 133,
+      "CLASSIFIER_THREAT_INLIER": 474,
+      "BENIGN_CONSENSUS": 1723
+    },
+    "combined_attack_recall_either_model": 0.9649,
+    "combined_normal_fpr_either_model": 0.09279
+  },
+  "seven_case_evaluations": [
+    {
+      "case": "1. Normal event with normal anomaly score",
+      "found_in_held_out_test": true,
+      "event_id": "EVT-V2-017096",
+      "true_label": "Normal",
+      "event_type": "Database Query",
+      "rf_predicted_class": "Normal",
+      "rf_confidence": 0.5152,
+      "iso_anomaly_score": 0.3216,
+      "iso_anomaly_decision": false,
+      "combined_interpretation": {
+        "combined_verdict": "BENIGN_CONSENSUS",
+        "triage_priority": "LOW",
+        "alert_recommended": false,
+        "explanation": "Both models agree behavior is normal (RF='Normal' 0.52, IsoForest score=0.32)."
+      }
+    },
+    {
+      "case": "2. Normal event with high anomaly score",
+      "found_in_held_out_test": true,
+      "event_id": "EVT-V2-017102",
+      "true_label": "Normal",
+      "event_type": "Process Execution",
+      "rf_predicted_class": "Privilege Escalation",
+      "rf_confidence": 0.9362,
+      "iso_anomaly_score": 0.5063,
+      "iso_anomaly_decision": true,
+      "combined_interpretation": {
+        "combined_verdict": "CONFIRMED_THREAT_CONSENSUS",
+        "triage_priority": "HIGH",
+        "alert_recommended": true,
+        "explanation": "Both models flag suspicious activity: Random Forest predicts 'Privilege Escalation' (confidence=0.94) and Isolation Forest detects an anomaly (score=0.51)."
+      }
+    },
+    {
+      "case": "3. Attack prediction with high anomaly score",
+      "found_in_held_out_test": true,
+      "event_id": "EVT-V2-008847",
+      "true_label": "Brute Force",
+      "event_type": "Failed Login",
+      "rf_predicted_class": "Brute Force",
+      "rf_confidence": 0.9674,
+      "iso_anomaly_score": 0.5809,
+      "iso_anomaly_decision": true,
+      "combined_interpretation": {
+        "combined_verdict": "CONFIRMED_THREAT_CONSENSUS",
+        "triage_priority": "HIGH",
+        "alert_recommended": true,
+        "explanation": "Both models flag suspicious activity: Random Forest predicts 'Brute Force' (confidence=0.97) and Isolation Forest detects an anomaly (score=0.58)."
+      }
+    },
+    {
+      "case": "4. Attack prediction with low anomaly score",
+      "found_in_held_out_test": true,
+      "event_id": "EVT-V2-009188",
+      "true_label": "Brute Force",
+      "event_type": "Failed Login",
+      "rf_predicted_class": "Brute Force",
+      "rf_confidence": 0.8964,
+      "iso_anomaly_score": 0.4979,
+      "iso_anomaly_decision": false,
+      "combined_interpretation": {
+        "combined_verdict": "CLASSIFIER_THREAT_INLIER",
+        "triage_priority": "MEDIUM_HIGH",
+        "alert_recommended": true,
+        "explanation": "Random Forest detects 'Brute Force' (confidence=0.90), while Isolation Forest considers the vector within normal density (score=0.50). Retain alert to avoid missing known attack signatures."
+      }
+    },
+    {
+      "case": "5. Normal prediction with high anomaly score",
+      "found_in_held_out_test": true,
+      "event_id": "EVT-V2-008922",
+      "true_label": "Brute Force",
+      "event_type": "Authentication Failure",
+      "rf_predicted_class": "Normal",
+      "rf_confidence": 0.565,
+      "iso_anomaly_score": 0.5335,
+      "iso_anomaly_decision": true,
+      "combined_interpretation": {
+        "combined_verdict": "BEHAVIORAL_ANOMALY_REVIEW",
+        "triage_priority": "MEDIUM",
+        "alert_recommended": true,
+        "explanation": "Random Forest predicts 'Normal' (confidence=0.56), but Isolation Forest flags behavioral novelty (score=0.53). Escalate for analyst review to catch novel/unseen patterns or unusual benign spikes."
+      }
+    },
+    {
+      "case": "6. Isolated suspicious event with no history (history=[])",
+      "service_status": "CANDIDATE_V2_ACTIVE_FOR_EVALUATION",
+      "rf_predicted_class": "Data Exfiltration",
+      "rf_confidence": 0.99607,
+      "rf_probabilities": {
+        "Brute Force": 0.0,
+        "Data Exfiltration": 0.99607,
+        "Lateral Movement": 0.0,
+        "Normal": 0.00324,
+        "Privilege Escalation": 0.0007
+      },
+      "iso_raw_decision": 0.01536,
+      "iso_anomaly_score": 0.48081,
+      "iso_anomaly_threshold": 0.5,
+      "iso_anomaly_decision": false,
+      "combined_interpretation": {
+        "combined_verdict": "CLASSIFIER_THREAT_INLIER",
+        "triage_priority": "MEDIUM_HIGH",
+        "alert_recommended": true,
+        "explanation": "Random Forest detects 'Data Exfiltration' (confidence=1.00), while Isolation Forest considers the vector within normal density (score=0.48). Retain alert to avoid missing known attack signatures."
+      }
+    },
+    {
+      "case": "7. Suspicious event with available chronological history",
+      "service_status": "CANDIDATE_V2_ACTIVE_FOR_EVALUATION",
+      "rf_predicted_class": "Data Exfiltration",
+      "rf_confidence": 0.54777,
+      "rf_probabilities": {
+        "Brute Force": 0.132,
+        "Data Exfiltration": 0.54777,
+        "Lateral Movement": 0.27,
+        "Normal": 0.05023,
+        "Privilege Escalation": 0.0
+      },
+      "iso_raw_decision": -0.13235,
+      "iso_anomaly_score": 0.65965,
+      "iso_anomaly_threshold": 0.5,
+      "iso_anomaly_decision": true,
+      "combined_interpretation": {
+        "combined_verdict": "CONFIRMED_THREAT_CONSENSUS",
+        "triage_priority": "HIGH",
+        "alert_recommended": true,
+        "explanation": "Both models flag suspicious activity: Random Forest predicts 'Data Exfiltration' (confidence=0.55) and Isolation Forest detects an anomaly (score=0.66)."
+      }
+    }
+  ],
+  "untouched_post_freeze_summary": {
+    "split": "untouched_post_freeze_cohort (seed=9999, full independent session stream)",
+    "evaluation_status": "UNTOUCHED_FIRST_LOOK_POST_FREEZE",
+    "frozen_threshold_used": 0.5,
+    "total_events": 17929,
+    "total_sessions": 2660,
+    "verdict_distribution": {
+      "CONFIRMED_THREAT_CONSENSUS": 5766,
+      "CLASSIFIER_THREAT_INLIER": 2619,
+      "BEHAVIORAL_ANOMALY_REVIEW": 689,
+      "BENIGN_CONSENSUS": 8855
+    },
+    "combined_attack_recall_either_model": 0.96087,
+    "combined_normal_fpr_either_model": 0.09052
+  }
+}

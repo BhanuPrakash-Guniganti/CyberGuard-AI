@@ -1,0 +1,72 @@
+{
+  "feature_schema_version": "2.0.0",
+  "feature_columns": [
+    "failed_login_count",
+    "unique_source_ips",
+    "request_count",
+    "distinct_dst_ports",
+    "log_bytes_transferred",
+    "bytes_out_ratio_window",
+    "destination_count",
+    "login_success_after_failures",
+    "event_frequency_per_min",
+    "unusual_time_indicator",
+    "privileged_command_flag",
+    "sensitive_resource_flag",
+    "high_risk_port_flag",
+    "is_external_dest_ip",
+    "internal_to_external_flag",
+    "is_auth_failure_event"
+  ],
+  "num_events": 17090,
+  "num_sessions": 1900,
+  "class_distribution": {
+    "Normal": 8837,
+    "Brute Force": 2938,
+    "Data Exfiltration": 1931,
+    "Lateral Movement": 1879,
+    "Privilege Escalation": 1505
+  },
+  "seed": 42,
+  "is_simulated": true,
+  "note": "Loaded existing simulated V2 SIEM event-stream dataset.",
+  "dataset_csv": "backend/datasets/security_events_v2_features.csv",
+  "dataset_csv_sha256": "86897d8b7d754119357ad7005b47c1048d537cebc021a5ce99e34a8f1980bcd3",
+  "splits": {
+    "strategy": "StratifiedGroupKFold (60% train / 20% validation / 20% held-out test grouped by session_id)",
+    "train": {
+      "events": 10252,
+      "sessions": 1140,
+      "class_distribution": {
+        "Normal": 5302,
+        "Brute Force": 1762,
+        "Data Exfiltration": 1158,
+        "Lateral Movement": 1127,
+        "Privilege Escalation": 903
+      }
+    },
+    "validation": {
+      "events": 3419,
+      "sessions": 380,
+      "class_distribution": {
+        "Normal": 1768,
+        "Brute Force": 588,
+        "Data Exfiltration": 386,
+        "Lateral Movement": 376,
+        "Privilege Escalation": 301
+      }
+    },
+    "test": {
+      "events": 3419,
+      "sessions": 380,
+      "class_distribution": {
+        "Normal": 1767,
+        "Brute Force": 588,
+        "Data Exfiltration": 387,
+        "Lateral Movement": 376,
+        "Privilege Escalation": 301
+      }
+    },
+    "session_overlap_verified_zero": true
+  }
+}

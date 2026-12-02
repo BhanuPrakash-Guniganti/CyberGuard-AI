@@ -1,0 +1,311 @@
+{
+  "model_version": "v2.0.0",
+  "phase": "Phase 4.1 (Validation-Only Threshold Selection Correction)",
+  "evaluated_at_utc": "2026-12-01T18:04:07.467815+00:00",
+  "threshold_selection_split": "validation_only",
+  "test_set_used_in_threshold_selection": false,
+  "selected_contamination": 0.08,
+  "selected_threshold": 0.5,
+  "selection_policy": {
+    "max_validation_normal_fpr": 0.08,
+    "utility_formula": "0.50 * val_overall_f1 + 0.30 * val_sequential_f1 + 0.20 * val_cold_start_f1",
+    "rationale": "Avoids blindly picking the threshold with highest raw F1 when doing so produces excessive SOC false alarms (e.g., Normal FPR > 8%); balances overall attack recall, cold-start detection, sequential detection, and Normal false-positive control strictly on Validation."
+  },
+  "contamination_comparison_validation": [
+    {
+      "contamination": 0.01,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.97661,
+        "recall": 0.38413,
+        "f1": 0.55138,
+        "normal_false_positive_rate": 0.00873,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.81623,
+          "Data Exfiltration": 0.30193,
+          "Privilege Escalation": 0.05994,
+          "Lateral Movement": 0.07673
+        }
+      }
+    },
+    {
+      "contamination": 0.03,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.94298,
+        "recall": 0.51351,
+        "f1": 0.66493,
+        "normal_false_positive_rate": 0.02948,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.93543,
+          "Data Exfiltration": 0.46377,
+          "Privilege Escalation": 0.26498,
+          "Lateral Movement": 0.12871
+        }
+      }
+    },
+    {
+      "contamination": 0.05,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.91439,
+        "recall": 0.59574,
+        "f1": 0.72145,
+        "normal_false_positive_rate": 0.05295,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.96358,
+          "Data Exfiltration": 0.56039,
+          "Privilege Escalation": 0.47634,
+          "Lateral Movement": 0.17574
+        }
+      }
+    },
+    {
+      "contamination": 0.08,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.89031,
+        "recall": 0.68143,
+        "f1": 0.77199,
+        "normal_false_positive_rate": 0.07969,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.99669,
+          "Data Exfiltration": 0.60628,
+          "Privilege Escalation": 0.69401,
+          "Lateral Movement": 0.27723
+        }
+      }
+    },
+    {
+      "contamination": 0.1,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.87775,
+        "recall": 0.73491,
+        "f1": 0.8,
+        "normal_false_positive_rate": 0.09716,
+        "per_attack_detection_rate": {
+          "Brute Force": 1.0,
+          "Data Exfiltration": 0.64493,
+          "Privilege Escalation": 0.81388,
+          "Lateral Movement": 0.36881
+        }
+      }
+    }
+  ],
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.45,
+      "precision": 0.83865,
+      "recall": 0.78608,
+      "f1": 0.81152,
+      "normal_false_positive_rate": 0.14356,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.68841,
+        "Privilege Escalation": 0.90852,
+        "Lateral Movement": 0.4703
+      },
+      "meets_normal_fpr_budget": false,
+      "validation_selection_utility": 0.7833,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 0.74747,
+        "recall": 0.53623,
+        "f1": 0.62447,
+        "normal_false_positive_rate": 0.19455
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.85126,
+        "recall": 0.83322,
+        "f1": 0.84214,
+        "normal_false_positive_rate": 0.13524
+      }
+    },
+    {
+      "threshold": 0.48,
+      "precision": 0.87543,
+      "recall": 0.73548,
+      "f1": 0.79937,
+      "normal_false_positive_rate": 0.09934,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.64734,
+        "Privilege Escalation": 0.81388,
+        "Lateral Movement": 0.36881
+      },
+      "meets_normal_fpr_budget": false,
+      "validation_selection_utility": 0.77124,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 0.7809,
+        "recall": 0.50362,
+        "f1": 0.61233,
+        "normal_false_positive_rate": 0.15175
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.88854,
+        "recall": 0.77922,
+        "f1": 0.8303,
+        "normal_false_positive_rate": 0.09079
+      }
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.89031,
+      "recall": 0.68143,
+      "f1": 0.77199,
+      "normal_false_positive_rate": 0.07969,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99669,
+        "Data Exfiltration": 0.60628,
+        "Privilege Escalation": 0.69401,
+        "Lateral Movement": 0.27723
+      },
+      "meets_normal_fpr_budget": true,
+      "validation_selection_utility": 0.74789,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 0.81325,
+        "recall": 0.48913,
+        "f1": 0.61086,
+        "normal_false_positive_rate": 0.12062
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.90129,
+        "recall": 0.7177,
+        "f1": 0.79909,
+        "normal_false_positive_rate": 0.07302
+      }
+    },
+    {
+      "threshold": 0.52,
+      "precision": 0.89884,
+      "recall": 0.62335,
+      "f1": 0.73616,
+      "normal_false_positive_rate": 0.06659,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99172,
+        "Data Exfiltration": 0.57971,
+        "Privilege Escalation": 0.50473,
+        "Lateral Movement": 0.2104
+      },
+      "meets_normal_fpr_budget": true,
+      "validation_selection_utility": 0.70684,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 0.83459,
+        "recall": 0.40217,
+        "f1": 0.54279,
+        "normal_false_positive_rate": 0.0856
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.9068,
+        "recall": 0.66507,
+        "f1": 0.76735,
+        "normal_false_positive_rate": 0.06349
+      }
+    },
+    {
+      "threshold": 0.55,
+      "precision": 0.93333,
+      "recall": 0.57964,
+      "f1": 0.71515,
+      "normal_false_positive_rate": 0.0393,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.96026,
+        "Data Exfiltration": 0.5314,
+        "Privilege Escalation": 0.46057,
+        "Lateral Movement": 0.15347
+      },
+      "meets_normal_fpr_budget": true,
+      "validation_selection_utility": 0.67827,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 0.94624,
+        "recall": 0.31884,
+        "f1": 0.47696,
+        "normal_false_positive_rate": 0.01946
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.93212,
+        "recall": 0.62884,
+        "f1": 0.75102,
+        "normal_false_positive_rate": 0.04254
+      }
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.97901,
+      "recall": 0.3755,
+      "f1": 0.54281,
+      "normal_false_positive_rate": 0.00764,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.80298,
+        "Data Exfiltration": 0.28502,
+        "Privilege Escalation": 0.05994,
+        "Lateral Movement": 0.07673
+      },
+      "meets_normal_fpr_budget": true,
+      "validation_selection_utility": 0.46737,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 1.0,
+        "recall": 0.03623,
+        "f1": 0.06993,
+        "normal_false_positive_rate": 0.0
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.97869,
+        "recall": 0.43951,
+        "f1": 0.6066,
+        "normal_false_positive_rate": 0.00889
+      }
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.98734,
+      "recall": 0.17941,
+      "f1": 0.30365,
+      "normal_false_positive_rate": 0.00218,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.45861,
+        "Data Exfiltration": 0.04348,
+        "Privilege Escalation": 0.01262,
+        "Lateral Movement": 0.03218
+      },
+      "meets_normal_fpr_budget": true,
+      "validation_selection_utility": 0.25822,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 1.0,
+        "recall": 0.00362,
+        "f1": 0.00722,
+        "normal_false_positive_rate": 0.0
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.9873,
+        "recall": 0.21258,
+        "f1": 0.34983,
+        "normal_false_positive_rate": 0.00254
+      }
+    }
+  ]
+}

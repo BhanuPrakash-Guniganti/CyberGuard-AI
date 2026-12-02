@@ -1,0 +1,239 @@
+{
+  "model_version": "v2.0.0",
+  "mdi_importances": {
+    "failed_login_count": 0.092621,
+    "unique_source_ips": 0.026976,
+    "request_count": 0.020202,
+    "distinct_dst_ports": 0.05609,
+    "log_bytes_transferred": 0.166687,
+    "bytes_out_ratio_window": 0.030073,
+    "destination_count": 0.065799,
+    "login_success_after_failures": 0.001729,
+    "event_frequency_per_min": 0.136751,
+    "unusual_time_indicator": 0.087931,
+    "privileged_command_flag": 0.091181,
+    "sensitive_resource_flag": 0.032767,
+    "high_risk_port_flag": 0.038502,
+    "is_external_dest_ip": 0.017697,
+    "internal_to_external_flag": 0.014616,
+    "is_auth_failure_event": 0.120377
+  },
+  "mdi_ranked": [
+    {
+      "feature": "log_bytes_transferred",
+      "importance": 0.166687
+    },
+    {
+      "feature": "event_frequency_per_min",
+      "importance": 0.136751
+    },
+    {
+      "feature": "is_auth_failure_event",
+      "importance": 0.120377
+    },
+    {
+      "feature": "failed_login_count",
+      "importance": 0.092621
+    },
+    {
+      "feature": "privileged_command_flag",
+      "importance": 0.091181
+    },
+    {
+      "feature": "unusual_time_indicator",
+      "importance": 0.087931
+    },
+    {
+      "feature": "destination_count",
+      "importance": 0.065799
+    },
+    {
+      "feature": "distinct_dst_ports",
+      "importance": 0.05609
+    },
+    {
+      "feature": "high_risk_port_flag",
+      "importance": 0.038502
+    },
+    {
+      "feature": "sensitive_resource_flag",
+      "importance": 0.032767
+    },
+    {
+      "feature": "bytes_out_ratio_window",
+      "importance": 0.030073
+    },
+    {
+      "feature": "unique_source_ips",
+      "importance": 0.026976
+    },
+    {
+      "feature": "request_count",
+      "importance": 0.020202
+    },
+    {
+      "feature": "is_external_dest_ip",
+      "importance": 0.017697
+    },
+    {
+      "feature": "internal_to_external_flag",
+      "importance": 0.014616
+    },
+    {
+      "feature": "login_success_after_failures",
+      "importance": 0.001729
+    }
+  ],
+  "top_10_mdi": [
+    {
+      "feature": "log_bytes_transferred",
+      "importance": 0.166687
+    },
+    {
+      "feature": "event_frequency_per_min",
+      "importance": 0.136751
+    },
+    {
+      "feature": "is_auth_failure_event",
+      "importance": 0.120377
+    },
+    {
+      "feature": "failed_login_count",
+      "importance": 0.092621
+    },
+    {
+      "feature": "privileged_command_flag",
+      "importance": 0.091181
+    },
+    {
+      "feature": "unusual_time_indicator",
+      "importance": 0.087931
+    },
+    {
+      "feature": "destination_count",
+      "importance": 0.065799
+    },
+    {
+      "feature": "distinct_dst_ports",
+      "importance": 0.05609
+    },
+    {
+      "feature": "high_risk_port_flag",
+      "importance": 0.038502
+    },
+    {
+      "feature": "sensitive_resource_flag",
+      "importance": 0.032767
+    }
+  ],
+  "least_important_mdi": [
+    {
+      "feature": "bytes_out_ratio_window",
+      "importance": 0.030073
+    },
+    {
+      "feature": "unique_source_ips",
+      "importance": 0.026976
+    },
+    {
+      "feature": "request_count",
+      "importance": 0.020202
+    },
+    {
+      "feature": "is_external_dest_ip",
+      "importance": 0.017697
+    },
+    {
+      "feature": "internal_to_external_flag",
+      "importance": 0.014616
+    },
+    {
+      "feature": "login_success_after_failures",
+      "importance": 0.001729
+    }
+  ],
+  "max_mdi_share": 0.166687,
+  "dominant_single_feature": false,
+  "validation_permutation_importance": [
+    {
+      "feature": "log_bytes_transferred",
+      "mean_f1_drop": 0.178844,
+      "std": 0.00363
+    },
+    {
+      "feature": "is_auth_failure_event",
+      "mean_f1_drop": 0.075455,
+      "std": 0.002446
+    },
+    {
+      "feature": "privileged_command_flag",
+      "mean_f1_drop": 0.064728,
+      "std": 0.002952
+    },
+    {
+      "feature": "destination_count",
+      "mean_f1_drop": 0.057549,
+      "std": 0.001882
+    },
+    {
+      "feature": "event_frequency_per_min",
+      "mean_f1_drop": 0.055051,
+      "std": 0.004316
+    },
+    {
+      "feature": "high_risk_port_flag",
+      "mean_f1_drop": 0.048908,
+      "std": 0.002463
+    },
+    {
+      "feature": "distinct_dst_ports",
+      "mean_f1_drop": 0.035034,
+      "std": 0.001302
+    },
+    {
+      "feature": "unusual_time_indicator",
+      "mean_f1_drop": 0.020467,
+      "std": 0.003078
+    },
+    {
+      "feature": "bytes_out_ratio_window",
+      "mean_f1_drop": 0.014527,
+      "std": 0.001877
+    },
+    {
+      "feature": "sensitive_resource_flag",
+      "mean_f1_drop": 0.012561,
+      "std": 0.001358
+    },
+    {
+      "feature": "failed_login_count",
+      "mean_f1_drop": 0.00758,
+      "std": 0.001334
+    },
+    {
+      "feature": "unique_source_ips",
+      "mean_f1_drop": 0.007059,
+      "std": 0.000858
+    },
+    {
+      "feature": "request_count",
+      "mean_f1_drop": 0.005449,
+      "std": 0.00149
+    },
+    {
+      "feature": "internal_to_external_flag",
+      "mean_f1_drop": 0.001796,
+      "std": 0.000447
+    },
+    {
+      "feature": "is_external_dest_ip",
+      "mean_f1_drop": 0.001112,
+      "std": 0.000482
+    },
+    {
+      "feature": "login_success_after_failures",
+      "mean_f1_drop": 0.0,
+      "std": 0.0
+    }
+  ]
+}

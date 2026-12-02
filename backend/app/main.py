@@ -5,6 +5,7 @@ import logging
 
 from backend.app.core.config import settings
 from backend.app.core.database import db_manager
+from backend.app.ml.predict import ml_service
 from backend.app.api.auth import router as auth_router
 from backend.app.api.dashboard import router as dashboard_router
 from backend.app.api.events import router as events_router
@@ -69,9 +70,12 @@ async def root():
 
 @app.get("/health")
 async def health_check():
+    ml_status = ml_service.get_status()
     return {
         "status": "HEALTHY",
-        "ml_engine": "ACTIVE",
+        "ml_engine": "ACTIVE" if ml_status["is_loaded"] else "UNAVAILABLE",
+        "ml_model_version": ml_status["model_version"],
+        "ml_shadow_mode": ml_status["shadow_mode"],
         "rag_retriever": "ACTIVE",
         "database": "CONNECTED"
     }

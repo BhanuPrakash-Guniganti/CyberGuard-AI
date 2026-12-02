@@ -1,0 +1,283 @@
+{
+  "model_version": "v2.0.0",
+  "selected_contamination": 0.1,
+  "selected_threshold": 0.5,
+  "contamination_comparison_validation": [
+    {
+      "contamination": 0.01,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.97661,
+        "recall": 0.38413,
+        "f1": 0.55138,
+        "normal_false_positive_rate": 0.00873,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.81623,
+          "Data Exfiltration": 0.30193,
+          "Privilege Escalation": 0.05994,
+          "Lateral Movement": 0.07673
+        }
+      }
+    },
+    {
+      "contamination": 0.03,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.94298,
+        "recall": 0.51351,
+        "f1": 0.66493,
+        "normal_false_positive_rate": 0.02948,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.93543,
+          "Data Exfiltration": 0.46377,
+          "Privilege Escalation": 0.26498,
+          "Lateral Movement": 0.12871
+        }
+      }
+    },
+    {
+      "contamination": 0.05,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.91439,
+        "recall": 0.59574,
+        "f1": 0.72145,
+        "normal_false_positive_rate": 0.05295,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.96358,
+          "Data Exfiltration": 0.56039,
+          "Privilege Escalation": 0.47634,
+          "Lateral Movement": 0.17574
+        }
+      }
+    },
+    {
+      "contamination": 0.08,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.89031,
+        "recall": 0.68143,
+        "f1": 0.77199,
+        "normal_false_positive_rate": 0.07969,
+        "per_attack_detection_rate": {
+          "Brute Force": 0.99669,
+          "Data Exfiltration": 0.60628,
+          "Privilege Escalation": 0.69401,
+          "Lateral Movement": 0.27723
+        }
+      }
+    },
+    {
+      "contamination": 0.1,
+      "val_roc_auc": 0.89879,
+      "val_pr_auc": 0.90307,
+      "at_default_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.87775,
+        "recall": 0.73491,
+        "f1": 0.8,
+        "normal_false_positive_rate": 0.09716,
+        "per_attack_detection_rate": {
+          "Brute Force": 1.0,
+          "Data Exfiltration": 0.64493,
+          "Privilege Escalation": 0.81388,
+          "Lateral Movement": 0.36881
+        }
+      }
+    }
+  ],
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.45,
+      "precision": 0.81107,
+      "recall": 0.81714,
+      "f1": 0.81409,
+      "normal_false_positive_rate": 0.18068,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.73188,
+        "Privilege Escalation": 0.91798,
+        "Lateral Movement": 0.55198
+      }
+    },
+    {
+      "threshold": 0.48,
+      "precision": 0.85199,
+      "recall": 0.77458,
+      "f1": 0.81145,
+      "normal_false_positive_rate": 0.12773,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.67633,
+        "Privilege Escalation": 0.90221,
+        "Lateral Movement": 0.43812
+      }
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.87775,
+      "recall": 0.73491,
+      "f1": 0.8,
+      "normal_false_positive_rate": 0.09716,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.64493,
+        "Privilege Escalation": 0.81388,
+        "Lateral Movement": 0.36881
+      }
+    },
+    {
+      "threshold": 0.52,
+      "precision": 0.89116,
+      "recall": 0.67798,
+      "f1": 0.77008,
+      "normal_false_positive_rate": 0.0786,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99503,
+        "Data Exfiltration": 0.60145,
+        "Privilege Escalation": 0.68454,
+        "Lateral Movement": 0.27723
+      }
+    },
+    {
+      "threshold": 0.55,
+      "precision": 0.91115,
+      "recall": 0.6015,
+      "f1": 0.72463,
+      "normal_false_positive_rate": 0.05568,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.96358,
+        "Data Exfiltration": 0.56763,
+        "Privilege Escalation": 0.4858,
+        "Lateral Movement": 0.18564
+      }
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.96287,
+      "recall": 0.44738,
+      "f1": 0.61091,
+      "normal_false_positive_rate": 0.01638,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.87252,
+        "Data Exfiltration": 0.38647,
+        "Privilege Escalation": 0.15142,
+        "Lateral Movement": 0.10644
+      }
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.98687,
+      "recall": 0.25934,
+      "f1": 0.41075,
+      "normal_false_positive_rate": 0.00328,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.65066,
+        "Data Exfiltration": 0.08696,
+        "Privilege Escalation": 0.01577,
+        "Lateral Movement": 0.04208
+      }
+    }
+  ],
+  "held_out_test_threshold_sweep": [
+    {
+      "threshold": 0.45,
+      "precision": 0.81153,
+      "recall": 0.84235,
+      "f1": 0.82665,
+      "normal_false_positive_rate": 0.18559,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.74879,
+        "Privilege Escalation": 0.89274,
+        "Lateral Movement": 0.66337
+      }
+    },
+    {
+      "threshold": 0.48,
+      "precision": 0.85278,
+      "recall": 0.80322,
+      "f1": 0.82726,
+      "normal_false_positive_rate": 0.13155,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.69324,
+        "Privilege Escalation": 0.87382,
+        "Lateral Movement": 0.56683
+      }
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.87792,
+      "recall": 0.75719,
+      "f1": 0.8131,
+      "normal_false_positive_rate": 0.09989,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.62802,
+        "Privilege Escalation": 0.80126,
+        "Lateral Movement": 0.49257
+      }
+    },
+    {
+      "threshold": 0.52,
+      "precision": 0.89273,
+      "recall": 0.69908,
+      "f1": 0.78412,
+      "normal_false_positive_rate": 0.07969,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99337,
+        "Data Exfiltration": 0.57971,
+        "Privilege Escalation": 0.67192,
+        "Lateral Movement": 0.40347
+      }
+    },
+    {
+      "threshold": 0.55,
+      "precision": 0.92101,
+      "recall": 0.63061,
+      "f1": 0.74863,
+      "normal_false_positive_rate": 0.05131,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.96683,
+        "Data Exfiltration": 0.53382,
+        "Privilege Escalation": 0.5489,
+        "Lateral Movement": 0.29208
+      }
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.95889,
+      "recall": 0.45627,
+      "f1": 0.61832,
+      "normal_false_positive_rate": 0.01856,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.87894,
+        "Data Exfiltration": 0.35024,
+        "Privilege Escalation": 0.12303,
+        "Lateral Movement": 0.19554
+      }
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.98698,
+      "recall": 0.2618,
+      "f1": 0.41382,
+      "normal_false_positive_rate": 0.00328,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.64842,
+        "Data Exfiltration": 0.05797,
+        "Privilege Escalation": 0.02208,
+        "Lateral Movement": 0.08168
+      }
+    }
+  ]
+}

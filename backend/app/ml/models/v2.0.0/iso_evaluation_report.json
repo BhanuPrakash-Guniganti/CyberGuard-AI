@@ -1,0 +1,396 @@
+{
+  "model_version": "v2.0.0",
+  "phase": "Phase 4.1 (Validation-Only Threshold Selection Correction)",
+  "evaluated_at_utc": "2026-12-01T18:04:09.909346+00:00",
+  "methodology": {
+    "fit_split": "Normal training samples only (y_train == 'Normal')",
+    "contamination_and_threshold_selection_split": "validation_only",
+    "held_out_test_previously_inspected_in_phase_4": true,
+    "held_out_test_re_evaluation_note": "Because Phase 4 previously computed a test-set threshold sweep on the seed=42 held-out test split, seed=42 held-out test metrics are documented as previously inspected and frozen-re-evaluated. A fresh seed=9999 cohort generated strictly post-freeze serves as the untouched first-look evaluation.",
+    "untouched_post_freeze_seed": 9999,
+    "untouched_post_freeze_cohort_meta": {
+      "num_events": 17929,
+      "num_sessions": 2660,
+      "class_distribution": {
+        "Normal": 9368,
+        "Brute Force": 2922,
+        "Data Exfiltration": 2073,
+        "Lateral Movement": 2013,
+        "Privilege Escalation": 1553
+      }
+    }
+  },
+  "training_data_isolation": {
+    "normal_training_samples_used": 5493,
+    "attack_training_samples_excluded": 5216,
+    "validation_or_test_used_in_fit": false
+  },
+  "selected_configuration": {
+    "algorithm": "IsolationForest",
+    "pipeline_steps": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler",
+      "IsolationForest"
+    ],
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "selected_contamination": 0.08,
+    "selected_threshold": 0.5,
+    "selection_split": "validation_only",
+    "max_validation_normal_fpr_budget": 0.08,
+    "raw_score_direction": "sklearn decision_function: >0 inlier (normal), 0 boundary, <0 outlier (anomalous); converted via sigmoid(-5.0 * decision) to uncalibrated anomaly_score in (0, 1) where higher = more anomalous.",
+    "is_calibrated_probability": false
+  },
+  "training_metrics": {
+    "split": "training_normal_only (seed=42, Normal subset of 60% sessions)",
+    "normal_training_samples_used": 5493,
+    "attack_training_samples_excluded": 5216,
+    "validation_or_test_used_in_fit": false,
+    "normal_false_positive_rate_at_frozen_threshold": 0.08028,
+    "normal_flagged_count": 441,
+    "roc_auc": null,
+    "roc_auc_note": "ROC-AUC is undefined on Normal-only training fold (single class).",
+    "normal_training_score_distribution": {
+      "count": 5493,
+      "min": 0.29084,
+      "p10": 0.30437,
+      "median": 0.34754,
+      "mean": 0.37359,
+      "p90": 0.48122,
+      "max": 0.67071
+    }
+  },
+  "validation_metrics": {
+    "split": "validation (seed=42, 20% sessions)",
+    "roc_auc": 0.89879,
+    "pr_auc": 0.90307,
+    "selected_threshold_metrics": {
+      "threshold": 0.5,
+      "precision": 0.89031,
+      "recall": 0.68143,
+      "f1": 0.77199,
+      "normal_false_positive_rate": 0.07969,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99669,
+        "Data Exfiltration": 0.60628,
+        "Privilege Escalation": 0.69401,
+        "Lateral Movement": 0.27723
+      },
+      "meets_normal_fpr_budget": true,
+      "validation_selection_utility": 0.74789,
+      "cold_start_validation": {
+        "num_events": 533,
+        "precision": 0.81325,
+        "recall": 0.48913,
+        "f1": 0.61086,
+        "normal_false_positive_rate": 0.12062
+      },
+      "sequential_validation": {
+        "num_events": 3038,
+        "precision": 0.90129,
+        "recall": 0.7177,
+        "f1": 0.79909,
+        "normal_false_positive_rate": 0.07302
+      }
+    },
+    "score_distributions": {
+      "normal_validation": {
+        "count": 1832,
+        "min": 0.29116,
+        "p10": 0.30443,
+        "median": 0.34079,
+        "mean": 0.37044,
+        "p90": 0.47975,
+        "max": 0.67305
+      },
+      "all_attacks_validation": {
+        "count": 1739,
+        "min": 0.30201,
+        "p10": 0.39014,
+        "median": 0.57104,
+        "mean": 0.54675,
+        "p90": 0.6697,
+        "max": 0.70847
+      },
+      "per_class_validation": {
+        "Normal": {
+          "count": 1832,
+          "min": 0.29116,
+          "p10": 0.30443,
+          "median": 0.34079,
+          "mean": 0.37044,
+          "p90": 0.47975,
+          "max": 0.67305
+        },
+        "Brute Force": {
+          "count": 604,
+          "min": 0.4919,
+          "p10": 0.57841,
+          "median": 0.64564,
+          "mean": 0.63805,
+          "p90": 0.68249,
+          "max": 0.70262
+        },
+        "Data Exfiltration": {
+          "count": 414,
+          "min": 0.30201,
+          "p10": 0.38665,
+          "median": 0.56284,
+          "mean": 0.52142,
+          "p90": 0.62907,
+          "max": 0.69445
+        },
+        "Privilege Escalation": {
+          "count": 317,
+          "min": 0.3049,
+          "p10": 0.46505,
+          "median": 0.5246,
+          "mean": 0.52287,
+          "p90": 0.58946,
+          "max": 0.68532
+        },
+        "Lateral Movement": {
+          "count": 404,
+          "min": 0.30437,
+          "p10": 0.34453,
+          "median": 0.44375,
+          "mean": 0.45494,
+          "p90": 0.58437,
+          "max": 0.70847
+        }
+      }
+    }
+  },
+  "held_out_test_metrics": {
+    "split": "held_out_test (seed=42, 20% sessions)",
+    "evaluation_status": "PREVIOUSLY_INSPECTED_IN_PHASE_4_RE_EVALUATED_AT_FROZEN_THRESHOLD",
+    "frozen_before_evaluation": true,
+    "frozen_threshold_evaluated": 0.5,
+    "roc_auc": 0.90014,
+    "pr_auc": 0.90802,
+    "selected_threshold_metrics": {
+      "threshold": 0.5,
+      "precision": 0.89075,
+      "recall": 0.70368,
+      "f1": 0.78624,
+      "normal_false_positive_rate": 0.08188,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99337,
+        "Data Exfiltration": 0.58213,
+        "Privilege Escalation": 0.68454,
+        "Lateral Movement": 0.41089
+      }
+    },
+    "cold_start_metrics": {
+      "num_events": 532,
+      "threshold": 0.5,
+      "precision": 0.80132,
+      "recall": 0.44,
+      "f1": 0.56808,
+      "normal_false_positive_rate": 0.11673,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.93651,
+        "Data Exfiltration": 0.22973,
+        "Privilege Escalation": 0.4375,
+        "Lateral Movement": 0.22973
+      }
+    },
+    "sequential_metrics": {
+      "num_events": 3038,
+      "threshold": 0.5,
+      "precision": 0.9018,
+      "recall": 0.75325,
+      "f1": 0.82086,
+      "normal_false_positive_rate": 0.07619,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.65882,
+        "Privilege Escalation": 0.74704,
+        "Lateral Movement": 0.45152
+      }
+    },
+    "score_distributions": {
+      "normal": {
+        "count": 1832,
+        "min": 0.29098,
+        "p10": 0.30417,
+        "median": 0.34664,
+        "mean": 0.37333,
+        "p90": 0.48019,
+        "max": 0.6657
+      },
+      "all_attacks": {
+        "count": 1738,
+        "min": 0.30201,
+        "p10": 0.39175,
+        "median": 0.57527,
+        "mean": 0.55319,
+        "p90": 0.6764,
+        "max": 0.72366
+      },
+      "per_class": {
+        "Normal": {
+          "count": 1832,
+          "min": 0.29098,
+          "p10": 0.30417,
+          "median": 0.34664,
+          "mean": 0.37333,
+          "p90": 0.48019,
+          "max": 0.6657
+        },
+        "Brute Force": {
+          "count": 603,
+          "min": 0.4958,
+          "p10": 0.57936,
+          "median": 0.65089,
+          "mean": 0.6429,
+          "p90": 0.69196,
+          "max": 0.70312
+        },
+        "Data Exfiltration": {
+          "count": 414,
+          "min": 0.30201,
+          "p10": 0.38641,
+          "median": 0.55632,
+          "mean": 0.51598,
+          "p90": 0.61975,
+          "max": 0.70792
+        },
+        "Privilege Escalation": {
+          "count": 317,
+          "min": 0.3049,
+          "p10": 0.41716,
+          "median": 0.55034,
+          "mean": 0.52383,
+          "p90": 0.58639,
+          "max": 0.67689
+        },
+        "Lateral Movement": {
+          "count": 404,
+          "min": 0.30247,
+          "p10": 0.34015,
+          "median": 0.47857,
+          "mean": 0.48046,
+          "p90": 0.61976,
+          "max": 0.72366
+        }
+      }
+    }
+  },
+  "untouched_post_freeze_evaluation_metrics": {
+    "split": "untouched_post_freeze_cohort (seed=9999, full independent session stream)",
+    "evaluation_status": "UNTOUCHED_FIRST_LOOK_POST_FREEZE",
+    "frozen_before_evaluation": true,
+    "frozen_threshold_evaluated": 0.5,
+    "roc_auc": 0.88744,
+    "pr_auc": 0.89421,
+    "selected_threshold_metrics": {
+      "threshold": 0.5,
+      "precision": 0.88675,
+      "recall": 0.66861,
+      "f1": 0.76239,
+      "normal_false_positive_rate": 0.07803,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.99555,
+        "Data Exfiltration": 0.57501,
+        "Privilege Escalation": 0.70316,
+        "Lateral Movement": 0.26379
+      }
+    },
+    "cold_start_metrics": {
+      "num_events": 2660,
+      "threshold": 0.5,
+      "precision": 0.80231,
+      "recall": 0.4529,
+      "f1": 0.57897,
+      "normal_false_positive_rate": 0.12031,
+      "per_attack_detection_rate": {
+        "Brute Force": 0.95937,
+        "Data Exfiltration": 0.25405,
+        "Privilege Escalation": 0.54375,
+        "Lateral Movement": 0.13514
+      }
+    },
+    "sequential_metrics": {
+      "num_events": 15269,
+      "threshold": 0.5,
+      "precision": 0.89834,
+      "recall": 0.71007,
+      "f1": 0.79319,
+      "normal_false_positive_rate": 0.07134,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.64474,
+        "Privilege Escalation": 0.74453,
+        "Lateral Movement": 0.29276
+      }
+    },
+    "score_distributions": {
+      "normal": {
+        "count": 9368,
+        "min": 0.29081,
+        "p10": 0.30417,
+        "median": 0.34473,
+        "mean": 0.37218,
+        "p90": 0.47743,
+        "max": 0.68022
+      },
+      "all_attacks": {
+        "count": 8561,
+        "min": 0.30201,
+        "p10": 0.38709,
+        "median": 0.56939,
+        "mean": 0.54362,
+        "p90": 0.67128,
+        "max": 0.72382
+      },
+      "per_class": {
+        "Normal": {
+          "count": 9368,
+          "min": 0.29081,
+          "p10": 0.30417,
+          "median": 0.34473,
+          "mean": 0.37218,
+          "p90": 0.47743,
+          "max": 0.68022
+        },
+        "Brute Force": {
+          "count": 2922,
+          "min": 0.4919,
+          "p10": 0.57806,
+          "median": 0.65156,
+          "mean": 0.64121,
+          "p90": 0.68783,
+          "max": 0.70287
+        },
+        "Data Exfiltration": {
+          "count": 2073,
+          "min": 0.30201,
+          "p10": 0.34572,
+          "median": 0.53869,
+          "mean": 0.50946,
+          "p90": 0.62628,
+          "max": 0.70792
+        },
+        "Privilege Escalation": {
+          "count": 1553,
+          "min": 0.3049,
+          "p10": 0.41226,
+          "median": 0.55262,
+          "mean": 0.5255,
+          "p90": 0.591,
+          "max": 0.68237
+        },
+        "Lateral Movement": {
+          "count": 2013,
+          "min": 0.30264,
+          "p10": 0.3369,
+          "median": 0.43954,
+          "mean": 0.45114,
+          "p90": 0.58378,
+          "max": 0.72382
+        }
+      }
+    }
+  }
+}

@@ -29,6 +29,15 @@ class SecurityEventResponse(SecurityEventBase):
     predicted_attack_type: Optional[str] = None
     prediction_confidence: Optional[float] = None
     correlated_incident_id: Optional[str] = None
+    # Optional backward-compatible Phase 5 ML metadata
+    model_version: Optional[str] = None
+    ml_service_status: Optional[str] = None
+    rf_predicted_class: Optional[str] = None
+    rf_confidence: Optional[float] = None
+    iso_anomaly_score: Optional[float] = None
+    iso_anomaly_threshold: Optional[float] = None
+    iso_anomaly_decision: Optional[bool] = None
+    combined_verdict: Optional[str] = None
 
 class EventFilter(BaseModel):
     severity: Optional[str] = None

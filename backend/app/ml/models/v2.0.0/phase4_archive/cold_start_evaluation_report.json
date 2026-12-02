@@ -1,0 +1,365 @@
+{
+  "model_version": "v2.0.0",
+  "cold_start_test_subset": {
+    "num_events": 532,
+    "rf_metrics": {
+      "accuracy": 0.81579,
+      "macro_precision": 0.8271,
+      "macro_recall": 0.7877,
+      "macro_f1": 0.80366,
+      "weighted_f1": 0.81312,
+      "per_class": {
+        "Normal": {
+          "precision": 0.79787,
+          "recall": 0.87549,
+          "f1": 0.83488,
+          "support": 257
+        },
+        "Brute Force": {
+          "precision": 0.88235,
+          "recall": 0.95238,
+          "f1": 0.91603,
+          "support": 63
+        },
+        "Data Exfiltration": {
+          "precision": 0.83077,
+          "recall": 0.72973,
+          "f1": 0.77698,
+          "support": 74
+        },
+        "Privilege Escalation": {
+          "precision": 0.77966,
+          "recall": 0.71875,
+          "f1": 0.74797,
+          "support": 64
+        },
+        "Lateral Movement": {
+          "precision": 0.84483,
+          "recall": 0.66216,
+          "f1": 0.74242,
+          "support": 74
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Normal",
+          "Brute Force",
+          "Data Exfiltration",
+          "Privilege Escalation",
+          "Lateral Movement"
+        ],
+        "matrix": [
+          [
+            225,
+            8,
+            6,
+            9,
+            9
+          ],
+          [
+            3,
+            60,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            54,
+            4,
+            0
+          ],
+          [
+            14,
+            0,
+            4,
+            46,
+            0
+          ],
+          [
+            24,
+            0,
+            1,
+            0,
+            49
+          ]
+        ]
+      },
+      "normal_false_positive_rate": 0.12451,
+      "normal_false_positive_count": 32,
+      "normal_total": 257,
+      "normal_fp_breakdown": {
+        "Brute Force": 8,
+        "Data Exfiltration": 6,
+        "Privilege Escalation": 9,
+        "Lateral Movement": 9
+      },
+      "attack_false_negative_rates": {
+        "Brute Force": {
+          "miss_rate_1_minus_recall": 0.04762,
+          "missed_total_count": 3,
+          "benign_bypass_fnr": 0.04762,
+          "predicted_as_normal_count": 3,
+          "support": 63
+        },
+        "Data Exfiltration": {
+          "miss_rate_1_minus_recall": 0.27027,
+          "missed_total_count": 20,
+          "benign_bypass_fnr": 0.21622,
+          "predicted_as_normal_count": 16,
+          "support": 74
+        },
+        "Privilege Escalation": {
+          "miss_rate_1_minus_recall": 0.28125,
+          "missed_total_count": 18,
+          "benign_bypass_fnr": 0.21875,
+          "predicted_as_normal_count": 14,
+          "support": 64
+        },
+        "Lateral Movement": {
+          "miss_rate_1_minus_recall": 0.33784,
+          "missed_total_count": 25,
+          "benign_bypass_fnr": 0.32432,
+          "predicted_as_normal_count": 24,
+          "support": 74
+        }
+      },
+      "text_classification_report": "                      precision    recall  f1-score   support\n\n              Normal     0.7979    0.8755    0.8349       257\n         Brute Force     0.8824    0.9524    0.9160        63\n   Data Exfiltration     0.8308    0.7297    0.7770        74\nPrivilege Escalation     0.7797    0.7188    0.7480        64\n    Lateral Movement     0.8448    0.6622    0.7424        74\n\n            accuracy                         0.8158       532\n           macro avg     0.8271    0.7877    0.8037       532\n        weighted avg     0.8168    0.8158    0.8131       532\n"
+    },
+    "iso_metrics_at_selected_threshold": {
+      "threshold": 0.5,
+      "precision": 0.78395,
+      "recall": 0.46182,
+      "f1": 0.58124,
+      "normal_false_positive_rate": 0.13619,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.22973,
+        "Privilege Escalation": 0.4375,
+        "Lateral Movement": 0.25676
+      }
+    }
+  },
+  "sequential_history_test_subset": {
+    "num_events": 3038,
+    "rf_metrics": {
+      "accuracy": 0.9921,
+      "macro_precision": 0.99265,
+      "macro_recall": 0.99193,
+      "macro_f1": 0.99227,
+      "weighted_f1": 0.99209,
+      "per_class": {
+        "Normal": {
+          "precision": 0.99301,
+          "recall": 0.99238,
+          "f1": 0.9927,
+          "support": 1575
+        },
+        "Brute Force": {
+          "precision": 0.98532,
+          "recall": 0.99444,
+          "f1": 0.98986,
+          "support": 540
+        },
+        "Data Exfiltration": {
+          "precision": 0.99413,
+          "recall": 0.99706,
+          "f1": 0.99559,
+          "support": 340
+        },
+        "Privilege Escalation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 253
+        },
+        "Lateral Movement": {
+          "precision": 0.99077,
+          "recall": 0.97576,
+          "f1": 0.98321,
+          "support": 330
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Normal",
+          "Brute Force",
+          "Data Exfiltration",
+          "Privilege Escalation",
+          "Lateral Movement"
+        ],
+        "matrix": [
+          [
+            1563,
+            8,
+            1,
+            0,
+            3
+          ],
+          [
+            3,
+            537,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            339,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            253,
+            0
+          ],
+          [
+            7,
+            0,
+            1,
+            0,
+            322
+          ]
+        ]
+      },
+      "normal_false_positive_rate": 0.00762,
+      "normal_false_positive_count": 12,
+      "normal_total": 1575,
+      "normal_fp_breakdown": {
+        "Brute Force": 8,
+        "Data Exfiltration": 1,
+        "Privilege Escalation": 0,
+        "Lateral Movement": 3
+      },
+      "attack_false_negative_rates": {
+        "Brute Force": {
+          "miss_rate_1_minus_recall": 0.00556,
+          "missed_total_count": 3,
+          "benign_bypass_fnr": 0.00556,
+          "predicted_as_normal_count": 3,
+          "support": 540
+        },
+        "Data Exfiltration": {
+          "miss_rate_1_minus_recall": 0.00294,
+          "missed_total_count": 1,
+          "benign_bypass_fnr": 0.00294,
+          "predicted_as_normal_count": 1,
+          "support": 340
+        },
+        "Privilege Escalation": {
+          "miss_rate_1_minus_recall": 0.0,
+          "missed_total_count": 0,
+          "benign_bypass_fnr": 0.0,
+          "predicted_as_normal_count": 0,
+          "support": 253
+        },
+        "Lateral Movement": {
+          "miss_rate_1_minus_recall": 0.02424,
+          "missed_total_count": 8,
+          "benign_bypass_fnr": 0.02121,
+          "predicted_as_normal_count": 7,
+          "support": 330
+        }
+      },
+      "text_classification_report": "                      precision    recall  f1-score   support\n\n              Normal     0.9930    0.9924    0.9927      1575\n         Brute Force     0.9853    0.9944    0.9899       540\n   Data Exfiltration     0.9941    0.9971    0.9956       340\nPrivilege Escalation     1.0000    1.0000    1.0000       253\n    Lateral Movement     0.9908    0.9758    0.9832       330\n\n            accuracy                         0.9921      3038\n           macro avg     0.9926    0.9919    0.9923      3038\n        weighted avg     0.9921    0.9921    0.9921      3038\n"
+    },
+    "iso_metrics_at_selected_threshold": {
+      "threshold": 0.5,
+      "precision": 0.8893,
+      "recall": 0.81271,
+      "f1": 0.84929,
+      "normal_false_positive_rate": 0.09397,
+      "per_attack_detection_rate": {
+        "Brute Force": 1.0,
+        "Data Exfiltration": 0.71471,
+        "Privilege Escalation": 0.89328,
+        "Lateral Movement": 0.54545
+      }
+    }
+  },
+  "diagnostic_probes": [
+    {
+      "probe_name": "Cold-Start Normal rsync 1MB (EVT-0003)",
+      "rf_predicted_class": "Normal",
+      "rf_confidence": 0.7293,
+      "iso_anomaly_score": 0.3605,
+      "iso_anomaly_decision": false,
+      "combined": {
+        "combined_verdict": "BENIGN_CONSENSUS",
+        "triage_priority": "LOW",
+        "alert_recommended": false,
+        "explanation": "Both models agree behavior is normal (RF='Normal' 0.73, IsoForest score=0.36)."
+      }
+    },
+    {
+      "probe_name": "Cold-Start Normal Cloud S3 Sync 8MB",
+      "rf_predicted_class": "Normal",
+      "rf_confidence": 0.8468,
+      "iso_anomaly_score": 0.4928,
+      "iso_anomaly_decision": false,
+      "combined": {
+        "combined_verdict": "BENIGN_CONSENSUS",
+        "triage_priority": "LOW",
+        "alert_recommended": false,
+        "explanation": "Both models agree behavior is normal (RF='Normal' 0.85, IsoForest score=0.49)."
+      }
+    },
+    {
+      "probe_name": "Cold-Start Brute Force (EVT-4003 explicit=7)",
+      "rf_predicted_class": "Brute Force",
+      "rf_confidence": 0.9224,
+      "iso_anomaly_score": 0.6046,
+      "iso_anomaly_decision": true,
+      "combined": {
+        "combined_verdict": "CONFIRMED_THREAT_CONSENSUS",
+        "triage_priority": "HIGH",
+        "alert_recommended": true,
+        "explanation": "Both models flag suspicious activity: Random Forest predicts 'Brute Force' (confidence=0.92) and Isolation Forest detects an anomaly (score=0.60)."
+      }
+    },
+    {
+      "probe_name": "Cold-Start PrivEsc sudo shadow (EVT-4005)",
+      "rf_predicted_class": "Privilege Escalation",
+      "rf_confidence": 0.9707,
+      "iso_anomaly_score": 0.5234,
+      "iso_anomaly_decision": true,
+      "combined": {
+        "combined_verdict": "CONFIRMED_THREAT_CONSENSUS",
+        "triage_priority": "HIGH",
+        "alert_recommended": true,
+        "explanation": "Both models flag suspicious activity: Random Forest predicts 'Privilege Escalation' (confidence=0.97) and Isolation Forest detects an anomaly (score=0.52)."
+      }
+    },
+    {
+      "probe_name": "Cold-Start Exfil curl 82MB (EVT-4007)",
+      "rf_predicted_class": "Data Exfiltration",
+      "rf_confidence": 0.9961,
+      "iso_anomaly_score": 0.4996,
+      "iso_anomaly_decision": false,
+      "combined": {
+        "combined_verdict": "CLASSIFIER_THREAT_INLIER",
+        "triage_priority": "MEDIUM_HIGH",
+        "alert_recommended": true,
+        "explanation": "Random Forest detects 'Data Exfiltration' (confidence=1.00), while Isolation Forest considers the vector within normal density (score=0.50). Retain alert to avoid missing known attack signatures."
+      }
+    },
+    {
+      "probe_name": "Cold-Start Lateral SMB psexec",
+      "rf_predicted_class": "Lateral Movement",
+      "rf_confidence": 0.936,
+      "iso_anomaly_score": 0.5254,
+      "iso_anomaly_decision": true,
+      "combined": {
+        "combined_verdict": "CONFIRMED_THREAT_CONSENSUS",
+        "triage_priority": "HIGH",
+        "alert_recommended": true,
+        "explanation": "Both models flag suspicious activity: Random Forest predicts 'Lateral Movement' (confidence=0.94) and Isolation Forest detects an anomaly (score=0.53)."
+      }
+    }
+  ]
+}

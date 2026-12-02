@@ -39,4 +39,11 @@ class Settings(BaseSettings):
     RISK_THRESHOLD_MEDIUM: int = 60
     RISK_THRESHOLD_HIGH: int = 80
 
+    # ML Versioning & Controlled Shadow Integration (V1 remains default)
+    ML_MODEL_VERSION: str = "v1"
+    ML_SHADOW_MODE: bool = False
+    ML_HISTORY_WINDOW_MINUTES: int = 15
+    ML_HISTORY_MAX_EVENTS: int = 200
+    ML_SHADOW_COLLECTION: str = "ml_shadow_comparisons"
+
 settings = Settings()

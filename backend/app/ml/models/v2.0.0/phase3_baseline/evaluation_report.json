@@ -1,0 +1,255 @@
+{
+  "model_version": "v2.0.0",
+  "evaluated_at_utc": "2026-12-01T17:38:10.467475+00:00",
+  "validation_metrics": {
+    "accuracy": 0.97075,
+    "macro_precision": 0.97579,
+    "macro_recall": 0.95809,
+    "macro_f1": 0.96664,
+    "weighted_f1": 0.97064,
+    "per_class": {
+      "Normal": {
+        "precision": 0.96348,
+        "recall": 0.98473,
+        "f1": 0.97399,
+        "support": 1768
+      },
+      "Brute Force": {
+        "precision": 0.98469,
+        "recall": 0.98469,
+        "f1": 0.98469,
+        "support": 588
+      },
+      "Data Exfiltration": {
+        "precision": 0.96597,
+        "recall": 0.95596,
+        "f1": 0.96094,
+        "support": 386
+      },
+      "Privilege Escalation": {
+        "precision": 0.99306,
+        "recall": 0.95017,
+        "f1": 0.97114,
+        "support": 301
+      },
+      "Lateral Movement": {
+        "precision": 0.97175,
+        "recall": 0.91489,
+        "f1": 0.94247,
+        "support": 376
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Normal",
+        "Brute Force",
+        "Data Exfiltration",
+        "Privilege Escalation",
+        "Lateral Movement"
+      ],
+      "matrix": [
+        [
+          1741,
+          9,
+          7,
+          1,
+          10
+        ],
+        [
+          9,
+          579,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          369,
+          1,
+          0
+        ],
+        [
+          10,
+          0,
+          5,
+          286,
+          0
+        ],
+        [
+          31,
+          0,
+          1,
+          0,
+          344
+        ]
+      ]
+    },
+    "normal_false_positive_rate": 0.01527,
+    "normal_false_positive_count": 27,
+    "normal_total": 1768,
+    "normal_fp_breakdown": {
+      "Brute Force": 9,
+      "Data Exfiltration": 7,
+      "Privilege Escalation": 1,
+      "Lateral Movement": 10
+    },
+    "attack_false_negative_rates": {
+      "Brute Force": {
+        "miss_rate_1_minus_recall": 0.01531,
+        "missed_total_count": 9,
+        "benign_bypass_fnr": 0.01531,
+        "predicted_as_normal_count": 9,
+        "support": 588
+      },
+      "Data Exfiltration": {
+        "miss_rate_1_minus_recall": 0.04404,
+        "missed_total_count": 17,
+        "benign_bypass_fnr": 0.04145,
+        "predicted_as_normal_count": 16,
+        "support": 386
+      },
+      "Privilege Escalation": {
+        "miss_rate_1_minus_recall": 0.04983,
+        "missed_total_count": 15,
+        "benign_bypass_fnr": 0.03322,
+        "predicted_as_normal_count": 10,
+        "support": 301
+      },
+      "Lateral Movement": {
+        "miss_rate_1_minus_recall": 0.08511,
+        "missed_total_count": 32,
+        "benign_bypass_fnr": 0.08245,
+        "predicted_as_normal_count": 31,
+        "support": 376
+      }
+    },
+    "text_classification_report": "                      precision    recall  f1-score   support\n\n              Normal     0.9635    0.9847    0.9740      1768\n         Brute Force     0.9847    0.9847    0.9847       588\n   Data Exfiltration     0.9660    0.9560    0.9609       386\nPrivilege Escalation     0.9931    0.9502    0.9711       301\n    Lateral Movement     0.9718    0.9149    0.9425       376\n\n            accuracy                         0.9708      3419\n           macro avg     0.9758    0.9581    0.9666      3419\n        weighted avg     0.9709    0.9708    0.9706      3419\n"
+  },
+  "held_out_test_metrics": {
+    "accuracy": 0.96256,
+    "macro_precision": 0.96854,
+    "macro_recall": 0.947,
+    "macro_f1": 0.95695,
+    "weighted_f1": 0.96222,
+    "per_class": {
+      "Normal": {
+        "precision": 0.95525,
+        "recall": 0.97849,
+        "f1": 0.96673,
+        "support": 1767
+      },
+      "Brute Force": {
+        "precision": 0.96995,
+        "recall": 0.9881,
+        "f1": 0.97894,
+        "support": 588
+      },
+      "Data Exfiltration": {
+        "precision": 0.95887,
+        "recall": 0.96382,
+        "f1": 0.96134,
+        "support": 387
+      },
+      "Privilege Escalation": {
+        "precision": 0.98264,
+        "recall": 0.9402,
+        "f1": 0.96095,
+        "support": 301
+      },
+      "Lateral Movement": {
+        "precision": 0.97598,
+        "recall": 0.86436,
+        "f1": 0.91678,
+        "support": 376
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Normal",
+        "Brute Force",
+        "Data Exfiltration",
+        "Privilege Escalation",
+        "Lateral Movement"
+      ],
+      "matrix": [
+        [
+          1729,
+          18,
+          10,
+          2,
+          8
+        ],
+        [
+          7,
+          581,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          0,
+          373,
+          3,
+          0
+        ],
+        [
+          12,
+          0,
+          6,
+          283,
+          0
+        ],
+        [
+          51,
+          0,
+          0,
+          0,
+          325
+        ]
+      ]
+    },
+    "normal_false_positive_rate": 0.02151,
+    "normal_false_positive_count": 38,
+    "normal_total": 1767,
+    "normal_fp_breakdown": {
+      "Brute Force": 18,
+      "Data Exfiltration": 10,
+      "Privilege Escalation": 2,
+      "Lateral Movement": 8
+    },
+    "attack_false_negative_rates": {
+      "Brute Force": {
+        "miss_rate_1_minus_recall": 0.0119,
+        "missed_total_count": 7,
+        "benign_bypass_fnr": 0.0119,
+        "predicted_as_normal_count": 7,
+        "support": 588
+      },
+      "Data Exfiltration": {
+        "miss_rate_1_minus_recall": 0.03618,
+        "missed_total_count": 14,
+        "benign_bypass_fnr": 0.02842,
+        "predicted_as_normal_count": 11,
+        "support": 387
+      },
+      "Privilege Escalation": {
+        "miss_rate_1_minus_recall": 0.0598,
+        "missed_total_count": 18,
+        "benign_bypass_fnr": 0.03987,
+        "predicted_as_normal_count": 12,
+        "support": 301
+      },
+      "Lateral Movement": {
+        "miss_rate_1_minus_recall": 0.13564,
+        "missed_total_count": 51,
+        "benign_bypass_fnr": 0.13564,
+        "predicted_as_normal_count": 51,
+        "support": 376
+      }
+    },
+    "text_classification_report": "                      precision    recall  f1-score   support\n\n              Normal     0.9552    0.9785    0.9667      1767\n         Brute Force     0.9699    0.9881    0.9789       588\n   Data Exfiltration     0.9589    0.9638    0.9613       387\nPrivilege Escalation     0.9826    0.9402    0.9610       301\n    Lateral Movement     0.9760    0.8644    0.9168       376\n\n            accuracy                         0.9626      3419\n           macro avg     0.9685    0.9470    0.9569      3419\n        weighted avg     0.9629    0.9626    0.9622      3419\n"
+  },
+  "v1_comparison_note": "V1 achieved 100.00% on an artificial 4,000-row disjoint pre-aggregated dataset with pre-split StandardScaler leakage; V2 is evaluated on a separate 17,090-event overlapping SIEM session-grouped test split. Direct numeric accuracy comparison across different datasets is invalid."
+}

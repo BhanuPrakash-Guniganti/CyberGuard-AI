@@ -1,0 +1,184 @@
+{
+  "model_version": "v2.0.0",
+  "phase": "Phase 4 (RF + Cold-Start + Isolation Forest V2)",
+  "status": "CANDIDATE_UNACTIVATED",
+  "previous_candidate_archive": "backend/app/ml/models/v2.0.0/phase3_baseline/",
+  "trained_at_utc": "2026-12-01T17:49:28.109228+00:00",
+  "seed": 42,
+  "random_forest": {
+    "algorithm": "RandomForestClassifier",
+    "pipeline_steps": [
+      "SimpleImputer(strategy='median')",
+      "RandomForestClassifier"
+    ],
+    "standard_scaler_used": false,
+    "selection_criterion": "0.5 * val_macro_f1 + 0.3 * val_lateral_f1 + 0.2 * val_cold_start_macro_f1",
+    "selected_hyperparameters": {
+      "name": "depth14_unweighted",
+      "n_estimators": 250,
+      "max_depth": 14,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": null
+    },
+    "cv_leaderboard": [
+      {
+        "name": "depth14_unweighted",
+        "n_estimators": 250,
+        "max_depth": 14,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "cv_macro_f1_mean": 0.95834,
+        "cv_macro_f1_std": 0.00336,
+        "cv_lateral_recall_mean": 0.89923,
+        "cv_accuracy_mean": 0.96321
+      },
+      {
+        "name": "depth14_leaf2_sub",
+        "n_estimators": 250,
+        "max_depth": 14,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "cv_macro_f1_mean": 0.95654,
+        "cv_macro_f1_std": 0.00551,
+        "cv_lateral_recall_mean": 0.96945,
+        "cv_accuracy_mean": 0.96153
+      },
+      {
+        "name": "depth16_feat05_balanced",
+        "n_estimators": 250,
+        "max_depth": 16,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "class_weight": "balanced",
+        "cv_macro_f1_mean": 0.95415,
+        "cv_macro_f1_std": 0.00596,
+        "cv_lateral_recall_mean": 0.97524,
+        "cv_accuracy_mean": 0.95882
+      },
+      {
+        "name": "depth20_leaf2_balanced",
+        "n_estimators": 300,
+        "max_depth": 20,
+        "min_samples_split": 4,
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "class_weight": "balanced",
+        "cv_macro_f1_mean": 0.95412,
+        "cv_macro_f1_std": 0.00591,
+        "cv_lateral_recall_mean": 0.97193,
+        "cv_accuracy_mean": 0.95873
+      },
+      {
+        "name": "baseline_balanced_200",
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "cv_macro_f1_mean": 0.95346,
+        "cv_macro_f1_std": 0.0068,
+        "cv_lateral_recall_mean": 0.95706,
+        "cv_accuracy_mean": 0.95882
+      },
+      {
+        "name": "depth16_leaf3_balanced",
+        "n_estimators": 250,
+        "max_depth": 16,
+        "min_samples_split": 6,
+        "min_samples_leaf": 3,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "cv_macro_f1_mean": 0.95197,
+        "cv_macro_f1_std": 0.00524,
+        "cv_lateral_recall_mean": 0.97441,
+        "cv_accuracy_mean": 0.95639
+      },
+      {
+        "name": "baseline_sub_200",
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "cv_macro_f1_mean": 0.95148,
+        "cv_macro_f1_std": 0.00463,
+        "cv_lateral_recall_mean": 0.91906,
+        "cv_accuracy_mean": 0.95751
+      },
+      {
+        "name": "depth12_leaf2_balanced",
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "cv_macro_f1_mean": 0.94739,
+        "cv_macro_f1_std": 0.00392,
+        "cv_lateral_recall_mean": 0.97688,
+        "cv_accuracy_mean": 0.952
+      }
+    ],
+    "validation_top4_selection": [
+      {
+        "name": "depth14_unweighted",
+        "cv_macro_f1": 0.95834,
+        "val_macro_f1": 0.96229,
+        "val_lateral_movement_f1": 0.92487,
+        "val_cold_start_macro_f1": 0.83045,
+        "val_composite_selection_score": 0.9247,
+        "val_accuracy": 0.96668
+      },
+      {
+        "name": "depth14_leaf2_sub",
+        "cv_macro_f1": 0.95654,
+        "val_macro_f1": 0.95675,
+        "val_lateral_movement_f1": 0.93863,
+        "val_cold_start_macro_f1": 0.80856,
+        "val_composite_selection_score": 0.92168,
+        "val_accuracy": 0.96164
+      },
+      {
+        "name": "depth16_feat05_balanced",
+        "cv_macro_f1": 0.95415,
+        "val_macro_f1": 0.95785,
+        "val_lateral_movement_f1": 0.93445,
+        "val_cold_start_macro_f1": 0.81585,
+        "val_composite_selection_score": 0.92243,
+        "val_accuracy": 0.96164
+      },
+      {
+        "name": "depth20_leaf2_balanced",
+        "cv_macro_f1": 0.95412,
+        "val_macro_f1": 0.95886,
+        "val_lateral_movement_f1": 0.93936,
+        "val_cold_start_macro_f1": 0.8152,
+        "val_composite_selection_score": 0.92428,
+        "val_accuracy": 0.96276
+      }
+    ]
+  },
+  "isolation_forest": {
+    "algorithm": "IsolationForest",
+    "pipeline_steps": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler",
+      "IsolationForest"
+    ],
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "selected_contamination": 0.1,
+    "selected_threshold": 0.5,
+    "raw_score_direction": "sklearn decision_function: >0 inlier (normal), 0 boundary, <0 outlier (anomalous); converted via sigmoid(-5.0 * decision) to uncalibrated anomaly_score in (0, 1) where higher = more anomalous.",
+    "is_calibrated_probability": false
+  }
+}

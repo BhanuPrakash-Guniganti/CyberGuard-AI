@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0.0",
+  "num_features": 16,
+  "feature_columns": [
+    "failed_login_count",
+    "unique_source_ips",
+    "request_count",
+    "distinct_dst_ports",
+    "log_bytes_transferred",
+    "bytes_out_ratio_window",
+    "destination_count",
+    "login_success_after_failures",
+    "event_frequency_per_min",
+    "unusual_time_indicator",
+    "privileged_command_flag",
+    "sensitive_resource_flag",
+    "high_risk_port_flag",
+    "is_external_dest_ip",
+    "internal_to_external_flag",
+    "is_auth_failure_event"
+  ],
+  "default_time_window_minutes": 15,
+  "default_high_risk_ports": [
+    21,
+    22,
+    23,
+    445,
+    1337,
+    3389,
+    4444,
+    5432,
+    6667,
+    8888,
+    31337
+  ],
+  "classes": [
+    "Brute Force",
+    "Data Exfiltration",
+    "Lateral Movement",
+    "Normal",
+    "Privilege Escalation"
+  ],
+  "specifications": {
+    "failed_login_count": {
+      "dtype": "float64",
+      "description": "Max of explicit failed_attempts_count and entity-scoped failed login events in sliding window."
+    },
+    "unique_source_ips": {
+      "dtype": "float64",
+      "description": "Count of distinct valid/non-empty source_ip values for the entity in the sliding window."
+    },
+    "request_count": {
+      "dtype": "float64",
+      "description": "Total entity-scoped events in the sliding window including the current event."
+    },
+    "distinct_dst_ports": {
+      "dtype": "float64",
+      "description": "Count of distinct valid destination ports (1-65535) observed in the sliding window."
+    },
+    "log_bytes_transferred": {
+      "dtype": "float64",
+      "description": "Natural log1p of non-negative bytes_transferred for the current event."
+    },
+    "bytes_out_ratio_window": {
+      "dtype": "float64",
+      "description": "Ratio of current bytes_transferred to entity historical mean bytes (floored at 1024 B, capped at 1000.0)."
+    },
+    "destination_count": {
+      "dtype": "float64",
+      "description": "Count of distinct non-empty destination_ip values observed in the sliding window."
+    },
+    "login_success_after_failures": {
+      "dtype": "float64",
+      "description": "1.0 if current event is a successful login preceded by >=1 failed auth attempts in window, else 0.0."
+    },
+    "event_frequency_per_min": {
+      "dtype": "float64",
+      "description": "Timestamp-derived entity event rate per minute within the sliding window (capped at 120.0)."
+    },
+    "unusual_time_indicator": {
+      "dtype": "float64",
+      "description": "1.0 if event UTC hour is < 6 or >= 22, else 0.0 (0.0 when timestamp is missing/invalid)."
+    },
+    "privileged_command_flag": {
+      "dtype": "float64",
+      "description": "1.0 if command, process_name, or event_type matches privileged/admin execution patterns."
+    },
+    "sensitive_resource_flag": {
+      "dtype": "float64",
+      "description": "1.0 if command, process_name, event_type, or details indicate credential/DB dump/vault access."
+    },
+    "high_risk_port_flag": {
+      "dtype": "float64",
+      "description": "1.0 if destination port is in configured high-risk ports set, else 0.0."
+    },
+    "is_external_dest_ip": {
+      "dtype": "float64",
+      "description": "1.0 if destination_ip is a routable external (or RFC 5737/3849 demo external) IP, else 0.0."
+    },
+    "internal_to_external_flag": {
+      "dtype": "float64",
+      "description": "1.0 if source_ip is internal/private and destination_ip is external, else 0.0."
+    },
+    "is_auth_failure_event": {
+      "dtype": "float64",
+      "description": "1.0 if current event represents a failed authentication attempt, else 0.0."
+    }
+  }
+}

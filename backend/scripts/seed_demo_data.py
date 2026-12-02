@@ -1,55 +1,28 @@
 import asyncio
 import os
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 # Add parent directory to path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
+from backend.app.core.config import settings
 from backend.app.core.database import db_manager
 from backend.app.core.security import get_password_hash
+from backend.app.ml.history_retriever import filter_entity_history
 from backend.app.ml.predict import ml_service
 from backend.app.correlation.engine import correlation_engine
 
-async def seed_all():
-    print("[*] Initializing database connection...")
-    await db_manager.connect()
 
-    # Collections
-    users_coll = db_manager.get_collection("users")
-    events_coll = db_manager.get_collection("security_events")
-    alerts_coll = db_manager.get_collection("alerts")
-    incidents_coll = db_manager.get_collection("incidents")
-    audit_coll = db_manager.get_collection("audit_logs")
-    sim_coll = db_manager.get_collection("response_simulations")
-    inv_coll = db_manager.get_collection("investigations")
-    rep_coll = db_manager.get_collection("reports")
+def build_demo_scenario_events(t_base: datetime = None):
+    """
+    Returns `(normal_events, s1_events, s2_events, s3_events, s4_events)` representing
+    Background Normal, CG-1015 Brute Force, CG-1018 Privilege Escalation,
+    CG-1019 Data Exfiltration, and CG-1021 Multi-Stage scenarios.
+    """
+    if t_base is None:
+        t_base = datetime.utcnow() - timedelta(hours=3)
 
-    # Clear existing demo data
-    print("[*] Resetting existing collections...")
-    for coll in [users_coll, events_coll, alerts_coll, incidents_coll, audit_coll, sim_coll, inv_coll, rep_coll]:
-        await coll.delete_many({})
-
-    # 1. Seed Users
-    print("[*] Seeding Analyst Users...")
-    analyst_user = {
-        "id": "user_soc_01",
-        "email": "analyst@cyberguard.ai",
-        "hashed_password": get_password_hash("CyberGuard2026!"),
-        "full_name": "Alex Chen",
-        "role": "Senior SOC Analyst",
-        "department": "Security Operations Center",
-        "created_at": datetime.utcnow().isoformat()
-    }
-    await users_coll.insert_one(analyst_user)
-    print("[+] Created demo user: analyst@cyberguard.ai (Password: CyberGuard2026!)")
-
-    # Base timestamps
-    now = datetime.utcnow()
-    t_base = now - timedelta(hours=3)
-
-    # 2. Seed Normal Background Telemetry
-    print("[*] Generating background security telemetry events...")
     normal_events = [
         {
             "id": "EVT-0001",
@@ -335,22 +308,77 @@ async def seed_all():
             "process_name": "curl"
         }
     ]
+    return normal_events, s1_events, s2_events, s3_events, s4_events
 
+
+async def seed_all():
+    print("[*] Initializing database connection...")
+    await db_manager.connect()
+
+    # Collections
+    users_coll = db_manager.get_collection("users")
+    events_coll = db_manager.get_collection("security_events")
+    alerts_coll = db_manager.get_collection("alerts")
+    incidents_coll = db_manager.get_collection("incidents")
+    audit_coll = db_manager.get_collection("audit_logs")
+    sim_coll = db_manager.get_collection("response_simulations")
+    inv_coll = db_manager.get_collection("investigations")
+    rep_coll = db_manager.get_collection("reports")
+
+    # Clear existing demo data
+    print("[*] Resetting existing collections...")
+    for coll in [users_coll, events_coll, alerts_coll, incidents_coll, audit_coll, sim_coll, inv_coll, rep_coll]:
+        await coll.delete_many({})
+
+    # 1. Seed Users
+    print("[*] Seeding Analyst Users...")
+    analyst_user = {
+        "id": "user_soc_01",
+        "email": "analyst@cyberguard.ai",
+        "hashed_password": get_password_hash("CyberGuard2026!"),
+        "full_name": "Alex Chen",
+        "role": "Senior SOC Analyst",
+        "department": "Security Operations Center",
+        "created_at": datetime.utcnow().isoformat()
+    }
+    await users_coll.insert_one(analyst_user)
+    print("[+] Created demo user: analyst@cyberguard.ai (Password: CyberGuard2026!)")
+
+    print("[*] Generating background & scenario security telemetry events...")
+    normal_events, s1_events, s2_events, s3_events, s4_events = build_demo_scenario_events()
     all_raw_events = normal_events + s1_events + s2_events + s3_events + s4_events
 
-    # Process each event with ML engine and generate Alerts
+    # Process each event sequentially with entity-scoped history retrieval
     print("[*] Running real ML Inference on security events...")
     inserted_events = []
     generated_alerts = []
+    shadow_coll = db_manager.get_collection(settings.ML_SHADOW_COLLECTION) if ml_service.shadow_mode else None
 
     for evt in all_raw_events:
-        ml_res = ml_service.predict_event(evt)
+        v2_history = filter_entity_history(evt, inserted_events)
+        if ml_service.active_version == "v1":
+            outcome = ml_service.predict_with_shadow(evt, v1_history=None, v2_history=v2_history)
+            ml_res = outcome["primary"]
+            shadow_cmp = outcome.get("shadow_comparison")
+        else:
+            ml_res = ml_service.predict_event(evt, history=v2_history)
+            shadow_cmp = None
+
         evt_doc = dict(evt)
-        evt_doc["is_anomaly"] = ml_res["is_anomaly"]
-        evt_doc["anomaly_score"] = ml_res["anomaly_score"]
-        evt_doc["predicted_attack_type"] = ml_res["attack_type"]
-        evt_doc["prediction_confidence"] = ml_res["confidence"]
-        
+        model_ok = bool(ml_res.get("model_available", ml_res.get("service_status") == "ACTIVE"))
+        evt_doc["model_version"] = ml_res.get("model_version")
+        evt_doc["ml_service_status"] = ml_res.get("service_status")
+        if model_ok:
+            evt_doc["is_anomaly"] = bool(ml_res["is_anomaly"])
+            evt_doc["anomaly_score"] = float(ml_res["anomaly_score"])
+            evt_doc["predicted_attack_type"] = ml_res["attack_type"]
+            evt_doc["prediction_confidence"] = float(ml_res["confidence"])
+        else:
+            evt_doc["is_anomaly"] = None
+            evt_doc["anomaly_score"] = None
+            evt_doc["predicted_attack_type"] = None
+            evt_doc["prediction_confidence"] = None
+
         # Link to correlated incident IDs
         if evt["id"] in ["EVT-1001", "EVT-1002", "EVT-1003"]:
             evt_doc["correlated_incident_id"] = "CG-1015"
@@ -366,15 +394,29 @@ async def seed_all():
         await events_coll.insert_one(evt_doc)
         inserted_events.append(evt_doc)
 
+        if shadow_cmp is not None and shadow_coll is not None:
+            await shadow_coll.insert_one({
+                "event_id": evt["id"],
+                "event_timestamp": evt.get("timestamp"),
+                "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                **shadow_cmp,
+            })
+
         # Generate Alert if ML flagged suspicious or high severity
-        if ml_res["is_suspicious"] or evt.get("severity") in ["High", "Critical"]:
+        if bool(ml_res.get("is_suspicious")) or evt.get("severity") in ["High", "Critical"]:
+            raw_attack_type = ml_res.get("attack_type")
+            alert_attack_type = (
+                raw_attack_type
+                if (raw_attack_type and raw_attack_type != "Normal")
+                else ("Behavioral Anomaly" if ml_res.get("is_suspicious") else "High-Severity Security Event")
+            )
             alert_doc = {
                 "id": f"ALT-{evt['id'].replace('EVT-', '')}",
                 "alert_id": f"ALT-{evt['id'].replace('EVT-', '')}",
                 "event_id": evt["id"],
-                "prediction": ml_res["prediction"],
-                "attack_type": ml_res["attack_type"] if ml_res["attack_type"] != "Normal" else "Behavioral Anomaly",
-                "confidence": ml_res["confidence"],
+                "prediction": ml_res.get("prediction") or "Unclassified",
+                "attack_type": alert_attack_type,
+                "confidence": ml_res.get("confidence") if ml_res.get("confidence") is not None else 0.0,
                 "severity": evt["severity"],
                 "source": evt["source_ip"],
                 "device": evt["device"],
